@@ -295,9 +295,53 @@ async def tariffs(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "150 TJS → 💵 105 TJS\n\n"
         "Какой берём?"
     )
-    kb = [
+        kb = [
         [InlineKeyboardButton("🇨🇳 15 дней - 35 TJS", callback_data="buy_15")],
         [InlineKeyboardButton("⭐ 30 дней - 70 TJS", callback_data="buy_30")],
         [InlineKeyboardButton("🚀 45 дней - 105 TJS", callback_data="buy_45")],
-        [InlineKeyboardButton("✉️ Связаться", url=CONTACT_URL)],
-        [InlineKeyboardButton("⬅️ На
+        [InlineKeyboardButton("✉️ Связаться", callback_data="contact")],
+        [InlineKeyboardButton("⬅️ Назад", callback_data="back_start")]
+    ]
+    await q.edit_message_text(text, reply_markup=InlineKeyboardMarkup(kb))
+
+async def buy(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    q = update.callback_query
+    await q.answer()
+    data = q.data
+    if data == "buy_15":
+        days, price = "15 дней - СТАРТ", "35 TJS"
+    elif data == "buy_30":
+        days, price = "30 дней - СТАНДАРТ", "70 TJS"
+    else:
+        days, price = "45 дней - МАКСИМУМ", "105 TJS"
+    text = (
+        f"Вы выбрали: {days}\n\n"
+        f"Цена: {price}\n\n"
+        f"Для оплаты напишите нам и отправьте скрин чека.\n"
+        f"Карта: {WALLET}\n\n"
+        f"После оплаты вам откроют полный доступ!"
+    )
+    kb = [
+        [InlineKeyboardButton("✉️ Я оплатил / Написать", callback_data="contact")],
+        [InlineKeyboardButton("⬅️ Назад", callback_data="tariffs")]
+    ]
+    await q.edit_message_text(text, reply_markup=InlineKeyboardMarkup(kb))
+
+def main():
+    app = Application.builder().token(TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CallbackQueryHandler(show_lessons, pattern="^lessons$"))
+    app.add_handler(CallbackQueryHandler(lesson_detail, pattern="^lesson_"))
+    app.add_handler(CallbackQueryHandler(tariffs, pattern="^tariffs$"))
+    app.add_handler(CallbackQueryHandler(buy, pattern="^buy_"))
+    app.add_handler(CallbackQueryHandler(start, pattern="^back_start$"))
+    app.add_handler(CallbackQueryHandler(contact, pattern="^contact$"))
+    app.run_webhook(
+        listen="0.0.0.0",
+        port=PORT,
+        url_path=TOKEN,
+        webhook_url=f"{WEBHOOK_URL}/{TOKEN}"
+    )
+
+if __name__ == "__main__":
+    main()
