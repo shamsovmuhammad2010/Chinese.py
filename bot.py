@@ -150,7 +150,7 @@ async def mini_start(update, context):
         txt,
         reply_markup=InlineKeyboardMarkup(kb))
     async def free1(update, context):
-    q = update.callback_query 
+        q = update.callback_query 
     await q.answer()
     if q.data == "free1_b":
         res = "✅ Правильно! baba - папа."
