@@ -35,7 +35,8 @@ WELCOME += "Chinese Academy_TJ ✨\n\n"
 WELCOME += "Сначала попробуй\n"
 WELCOME += "бесплатный урок 😋\n\n"
 WELCOME += "Это 5 минут!\n"
-WELCOME += "Готов?"def sub_kb():
+WELCOME += "Готов?"
+def sub_kb():
     kb = []
     r1 = [InlineKeyboardButton(
         "📢 Telegram",
