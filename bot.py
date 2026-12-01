@@ -295,7 +295,7 @@ async def tariffs(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "150 TJS → 💵 105 TJS\n\n"
         "Какой берём?"
     )
-        kb = [
+    kb = [
         [InlineKeyboardButton("🇨🇳 15 дней - 35 TJS", callback_data="buy_15")],
         [InlineKeyboardButton("⭐ 30 дней - 70 TJS", callback_data="buy_30")],
         [InlineKeyboardButton("🚀 45 дней - 105 TJS", callback_data="buy_45")],
