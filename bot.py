@@ -203,4 +203,156 @@ async def free3(update, context):
     q = update.callback_query
     await q.answer()
     if q.data == "free3_ok":
-        res = "
+            if q.data == "free3_ok":
+        res = "OK! Xie xie - spasibo!"
+    else:
+        res = "Net! Pravilno: Xie xie!"
+    txt = res + "\n\n"
+    txt += "Ti proshol urok!\n\n"
+    txt += "Ti uzhe viyuchil toni\n"
+    txt += "i spasibo.\n\n"
+    txt += "A chto budet cherez 15 dney?"
+    kb = []
+    r1 = [InlineKeyboardButton(
+        "Ceni",
+        callback_data="tariffs")]
+    r2 = [InlineKeyboardButton(
+        "Svyazatsya",
+        url=CONTACT_URL)]
+    kb.append(r1)
+    kb.append(r2)
+    await q.edit_message_text(
+        txt,
+        reply_markup=InlineKeyboardMarkup(kb))
+
+async def tariffs(update, context):
+    q = update.callback_query
+    await q.answer()
+    txt = "Skidka 70%!\n\n"
+    txt += "15 DNEI - START\n"
+    txt += "100 slov + toni\n"
+    txt += "50 TJS -> 35 TJS\n\n"
+    txt += "30 DNEI - STANDART\n"
+    txt += "300 slov + grammatika\n"
+    txt += "100 TJS -> 70 TJS\n\n"
+    txt += "45 DNEI - MAKSIMUM\n"
+    txt += "500 slov + HSK 1\n"
+    txt += "150 TJS -> 105 TJS\n\n"
+    txt += "Kakoi berom?"
+    kb = []
+    r1 = [InlineKeyboardButton(
+        "15 dnei - 35 TJS",
+        callback_data="buy_15")]
+    r2 = [InlineKeyboardButton(
+        "30 dnei - 70 TJS",
+        callback_data="buy_30")]
+    r3 = [InlineKeyboardButton(
+        "45 dnei - 105 TJS",
+        callback_data="buy_45")]
+    r4 = [InlineKeyboardButton(
+        "Svyazatsya",
+        callback_data="contact")]
+    r5 = [InlineKeyboardButton(
+        "Nazad",
+        callback_data="back_start")]
+    kb.append(r1)
+    kb.append(r2)
+    kb.append(r3)
+    kb.append(r4)
+    kb.append(r5)
+    await q.edit_message_text(
+        txt,
+        reply_markup=InlineKeyboardMarkup(kb))
+
+async def buy(update, context):
+    q = update.callback_query
+    await q.answer()
+    data = q.data
+    if data == "buy_15":
+        days = "15 dnei - START"
+        price = "35 TJS"
+    elif data == "buy_30":
+        days = "30 dnei - STANDART"
+        price = "70 TJS"
+    else:
+        days = "45 dnei - MAKSIMUM"
+        price = "105 TJS"
+    txt = "Vi vibrali: " + days + "\n\n"
+    txt += "Cena: " + price + "\n\n"
+    txt += "Napishi nam i otprav chek.\n"
+    txt += "Karta: " + WALLET_NUMBER + "\n"
+    txt += "(" + WALLET_NAME + ")"
+    kb = []
+    r1 = [InlineKeyboardButton(
+        "Ya oplatil / Napisat",
+        callback_data="contact")]
+    r2 = [InlineKeyboardButton(
+        "Nazad",
+        callback_data="tariffs")]
+    kb.append(r1)
+    kb.append(r2)
+    await q.edit_message_text(
+        txt,
+        reply_markup=InlineKeyboardMarkup(kb))
+
+async def contact(update, context):
+    q = update.callback_query
+    await q.answer()
+    txt = "Svyazatsya:\n\n"
+    txt += "Napishi syuda: "
+    txt += CONTACT_USERNAME + "\n\n"
+    txt += "Mi otvechaem bistro!"
+    kb = []
+    r1 = [InlineKeyboardButton(
+        "Napisat",
+        url=CONTACT_URL)]
+    r2 = [InlineKeyboardButton(
+        "Nazad",
+        callback_data="back_menu")]
+    kb.append(r1)
+    kb.append(r2)
+    await q.edit_message_text(
+        txt,
+        reply_markup=InlineKeyboardMarkup(kb))
+
+async def back_start(update, context):
+    q = update.callback_query
+    await q.answer()
+    await q.edit_message_text(
+        WELCOME,
+        reply_markup=menu_kb())
+
+def main():
+    threading.Thread(
+        target=run_flask,
+        daemon=True).start()
+    app = ApplicationBuilder.builder()
+    app = app.token(TOKEN).build()
+    app.add_handler(CommandHandler(
+        "start", start))
+    app.add_handler(CallbackQueryHandler(
+        check_sub, pattern="^check_sub$"))
+    app.add_handler(CallbackQueryHandler(
+        mini_start, pattern="^mini_start$"))
+    app.add_handler(CallbackQueryHandler(
+        free1, pattern="^free1_"))
+    app.add_handler(CallbackQueryHandler(
+        free2, pattern="^free2_"))
+    app.add_handler(CallbackQueryHandler(
+        free3, pattern="^free3_"))
+    app.add_handler(CallbackQueryHandler(
+        tariffs, pattern="^tariffs$"))
+    app.add_handler(CallbackQueryHandler(
+        buy, pattern="^buy_"))
+    app.add_handler(CallbackQueryHandler(
+        about, pattern="^about$"))
+    app.add_handler(CallbackQueryHandler(
+        back_menu, pattern="^back_menu$"))
+    app.add_handler(CallbackQueryHandler(
+        back_start, pattern="^back_start$"))
+    app.add_handler(CallbackQueryHandler(
+        contact, pattern="^contact$"))
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
