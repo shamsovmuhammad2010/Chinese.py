@@ -328,8 +328,8 @@ async def buy(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await q.edit_message_text(text, reply_markup=InlineKeyboardMarkup(kb))
 
 def main():
-    app = Application.builder().token(TOKEN).build()
-    app.add_handler(CommandHandler("start", start))
+    .token(TOKEN).build()
+    app = Application.builder() app.add_handler(CommandHandler("start", start))
     app.add_handler(CallbackQueryHandler(show_lessons, pattern="^lessons$"))
     app.add_handler(CallbackQueryHandler(lesson_detail, pattern="^lesson_"))
     app.add_handler(CallbackQueryHandler(tariffs, pattern="^tariffs$"))
